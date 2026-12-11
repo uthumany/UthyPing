@@ -48,8 +48,8 @@
 }
 
 .uthy-card-stack {
-  padding: 9px 10px 8px;
-  spacing: 6px;
+  padding: 11px 12px 10px;
+  spacing: 8px;
 }
 
 /* In expanded mode the controls leave the column and hover below the slab, so
@@ -61,12 +61,12 @@
 /* ── Title strip: the top edge of the glass catching the key light ──────── */
 
 .uthy-status-line {
-  spacing: 6px;
+  spacing: 8px;
 }
 .uthy-toolbar {
-  min-height: 26px;
-  spacing: 6px;
-  padding-bottom: 4px;
+  min-height: 30px;
+  spacing: 8px;
+  padding-bottom: 5px;
 }
 
 /* St matches the Shell theme's own `button:hover` and `button:focus` rules,
@@ -113,8 +113,8 @@
   border-color: rgba(255, 138, 31, 0.85);
 }
 .uthy-brand-row {
-  spacing: 6px;
-  padding: 3px 8px;
+  spacing: 8px;
+  padding: 4px 9px;
 }
 
 /* The bundled icons carry their own depth, so they must be drawn in regular
@@ -162,9 +162,9 @@
 /* ── Title-strip buttons: bare 3D icons, drawn without a frame ─────────── */
 
 .uthy-icon-button {
-  min-width: 24px;
-  min-height: 24px;
-  padding: 1px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px;
   /* The ring is reserved here and only coloured on focus, so focusing never
      resizes the control. St draws an outer box-shadow as a filled block
      behind a transparent actor, so a shadow cannot be used for this. */
@@ -177,7 +177,7 @@
 /* Hover is a soft wash rather than a plate, and the press squash comes from
    the motion helper, so the icon itself stays the only solid object. */
 .uthy-icon-button:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 .uthy-icon-button:active {
@@ -196,8 +196,8 @@
    src/ui/metalPlate.js, so the control itself only carries its size, the room
    its label needs inside the cap, and the focus ring. */
 .uthy-control-button {
-  min-height: 30px;
-  padding: 3px 10px 5px;
+  min-height: 34px;
+  padding: 4px 12px 6px;
   border: 2px solid transparent;
   border-radius: 0;
   color: #eef3f9;
@@ -207,7 +207,7 @@
   border-color: rgba(255, 138, 31, 0.85);
 }
 .uthy-tray-row {
-  spacing: 7px;
+  spacing: 8px;
 }
 
 /* Hover and press are painted into the cap itself - the control takes no hover
@@ -219,33 +219,34 @@
 /* The interface control keeps one width, so the centred tray cannot re-flow
    under the pointer when the label changes. */
 .uthy-interface-button {
-  min-width: 62px;
+  min-width: 68px;
 }
 
 .uthy-control-label {
   color: #f2f5f8;
   font-size: 10px;
   font-weight: 600;
+  letter-spacing: 0.15px;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.80);
 }
 
 /* ── Readings ───────────────────────────────────────────────────────────── */
 
 .uthy-widget-body {
-  spacing: 8px;
-  padding: 2px 2px 0;
+  spacing: 10px;
+  padding: 4px 2px 0;
 }
 
 .uthy-mini-content {
-  spacing: 5px;
-  padding: 2px 0;
+  spacing: 7px;
+  padding: 3px 0;
 }
 
 .uthy-mini-readings,
 .uthy-gauges-row,
 .uthy-statistics-row,
 .uthy-controls-row {
-  spacing: 10px;
+  spacing: 12px;
 }
 
 .uthy-mini-cell {
@@ -254,7 +255,7 @@
 }
 
 .uthy-mini-speed-row {
-  spacing: 4px;
+  spacing: 6px;
 }
 
 .uthy-mini-arrow,
@@ -284,8 +285,8 @@
   font-weight: 700;
   font-feature-settings: "tnum";
 }
-.uthy-type-mini-value { font-size: 15px; }
-.uthy-type-value { font-size: 22px; }
+.uthy-type-mini-value { font-size: 16px; }
+.uthy-type-value { font-size: 23px; }
 .uthy-type-stat-value { font-size: 11px; }
 .uthy-engraved-ink.uthy-type-mini-value { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.26); }
 .uthy-engraved-ink.uthy-type-value { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.30); }
@@ -296,9 +297,9 @@
 .uthy-type-stat-title {
   font-weight: 700;
 }
-.uthy-type-brand { font-size: 10px; letter-spacing: 1.1px; }
+.uthy-type-brand { font-size: 11px; letter-spacing: 1.15px; }
 .uthy-type-caption,
-.uthy-type-stat-title { font-size: 9px; letter-spacing: 0.9px; }
+.uthy-type-stat-title { font-size: 9px; letter-spacing: 1px; }
 .uthy-type-control { font-size: 10px; font-weight: 600; }
 .uthy-type-peak { font-size: 10px; }
 .uthy-type-status { font-size: 10px; }
@@ -322,8 +323,8 @@
 /* ── Expanded layout ────────────────────────────────────────────────────── */
 
 .uthy-expanded-content {
-  spacing: 9px;
-  padding: 2px 2px 0;
+  spacing: 11px;
+  padding: 3px 2px 0;
 }
 
 /* The well itself (dual inset cue, square, recessed) is set from
@@ -337,13 +338,13 @@
    cavity. St.Widget with a BinLayout does not apply padding, so the inset
    lives on this row: it has to clear the frame and its two-pixel bevel. */
 .uthy-gauge-content {
-  spacing: 6px;
-  padding: 9px 11px 10px;
+  spacing: 8px;
+  padding: 11px 13px 12px;
   min-width: 0;
 }
 
 .uthy-gauge-heading {
-  spacing: 7px;
+  spacing: 8px;
 }
 
 /* The channel and the bar are painted by src/ui/meterBar.js: the channel needs
@@ -377,8 +378,8 @@
 }
 
 .uthy-statistics-row {
-  spacing: 6px;
-  padding-top: 4px;
+  spacing: 8px;
+  padding-top: 5px;
 }
 
 /* Each statistic is its own small machined slot, painted by
@@ -387,8 +388,8 @@
   min-width: 0;
 }
 .uthy-stat-content {
-  spacing: 2px;
-  padding: 5px 7px 6px;
+  spacing: 3px;
+  padding: 6px 8px 7px;
 }
 
 /* ── The floating tray: the top layer of the stack ──────────────────────── */
@@ -396,8 +397,8 @@
 /* The slab and the cast shadow that lift the tray off the panel are set from
    glassMaterial.js; this only reserves the strip and centres the controls. */
 .uthy-floating-tray {
-  spacing: 8px;
-  padding: 4px 8px;
+  spacing: 9px;
+  padding: 5px 10px;
   border-radius: 0;
 }
 
