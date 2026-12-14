@@ -4,7 +4,9 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 // The control tray hovers below the slab's bottom edge, so the card stops
 // short of the monitor edge by the same amount and the tray stays visible.
-const TRAY_INSET = 14;
+const TRAY_INSET = 20;
+const MIN_WIDTH = 348;
+const MIN_HEIGHT = 102;
 
 export class DragController {
     constructor({actor, dragHandle, resizeHandle, settings, isPinned}) {
@@ -68,8 +70,8 @@ export class DragController {
             const monitor = this._getMonitor();
             const maxWidth = monitor ? monitor.x + monitor.width - this._active.x : 900;
             const maxHeight = monitor ? monitor.y + monitor.height - this._active.y : 600;
-            const width = Math.max(240, Math.min(maxWidth, this._active.width + dx));
-            const height = Math.max(70, Math.min(maxHeight, this._active.height + dy));
+            const width = Math.max(MIN_WIDTH, Math.min(maxWidth, this._active.width + dx));
+            const height = Math.max(MIN_HEIGHT, Math.min(maxHeight, this._active.height + dy));
             this._actor.set_size(width, height);
         }
         return Clutter.EVENT_STOP;

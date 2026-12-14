@@ -18,10 +18,10 @@ import {darken, hexToRgb, lighten} from './glassMaterial.js';
 import {createPaintedArea} from './metalPlate.js';
 
 /** The channel is this tall, and the bar sits this far inside it. */
-export const METER_HEIGHT = 11;
-const BAR_INSET = 2;
+export const METER_HEIGHT = 18;
+const BAR_INSET = 3;
 /** Etched ticks every this many pixels, like a physical gauge. */
-const TICK_PITCH = 24;
+const TICK_PITCH = 28;
 
 function stroke(cr, x0, y0, x1, y1) {
     cr.newPath();
@@ -51,14 +51,26 @@ export function paintChannel(cr, width, height) {
     cr.rectangle(0, 0, width, height);
     cr.fill();
 
-    // Etched ticks, each one a dark line with a lit edge below it.
+    // Etched ticks turn the former progress bar into a compact instrument
+    // scale. Major marks are brighter and longer, while minor marks stay quiet
+    // so the live fill remains the first thing the eye reads.
     cr.setLineWidth(1);
+    let tickIndex = 0;
     for (let x = TICK_PITCH; x < width - 3; x += TICK_PITCH) {
-        cr.setSourceRGBA(0, 0, 0, 0.45);
-        stroke(cr, x + 0.5, 2, x + 0.5, height - 2);
-        cr.setSourceRGBA(1, 1, 1, 0.06);
-        stroke(cr, x + 1.5, 2, x + 1.5, height - 2);
+        const major = tickIndex % 2 === 0;
+        const top = major ? 2 : 4;
+        const bottom = major ? height - 2 : height - 4;
+        cr.setSourceRGBA(0, 0, 0, major ? 0.55 : 0.42);
+        stroke(cr, x + 0.5, top, x + 0.5, bottom);
+        cr.setSourceRGBA(1, 1, 1, major ? 0.10 : 0.055);
+        stroke(cr, x + 1.5, top, x + 1.5, bottom);
+        tickIndex++;
     }
+
+    // A shallow centre seam makes the channel read as a machined gauge face,
+    // not a flat CSS progress track.
+    cr.setSourceRGBA(1, 1, 1, 0.045);
+    stroke(cr, 0, Math.floor(height / 2) + 0.5, width, Math.floor(height / 2) + 0.5);
 
     // The rim: dark above the opening, lit along the far wall, with the outer
     // edges the other way round.

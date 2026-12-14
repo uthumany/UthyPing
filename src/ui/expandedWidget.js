@@ -33,7 +33,11 @@ function createStat(title, initial) {
 
 export function createExpandedWidget(data, options) {
     const root = new St.BoxLayout({vertical: true, style_class: 'uthy-expanded-content'});
-    const gauges = new St.BoxLayout({style_class: 'uthy-gauges-row', x_expand: true});
+    const gauges = new St.BoxLayout({
+        style_class: 'uthy-gauges-row',
+        x_expand: true,
+        y_expand: false,
+    });
     const downloadGauge = createSpeedGauge({title: 'DOWNLOAD', iconName: 'download', arrow: '↓',
         color: options.downloadColor, motion: options.motion, speedUnit: options.speedUnit,
         icons: options.icons ?? null});

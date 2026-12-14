@@ -64,8 +64,8 @@
   spacing: 8px;
 }
 .uthy-toolbar {
-  min-height: 30px;
-  spacing: 8px;
+  min-height: 35px;
+  spacing: 12px;
   padding-bottom: 5px;
 }
 
@@ -101,7 +101,7 @@
    logo sits directly to its left on the same line. The border is reserved for
    the focus ring, which is why it is transparent at rest. */
 .uthy-drag-handle {
-  min-height: 24px;
+  min-height: 35px;
   padding: 1px;
   border: 1px solid transparent;
   border-radius: 0;
@@ -113,8 +113,8 @@
   border-color: rgba(255, 138, 31, 0.85);
 }
 .uthy-brand-row {
-  spacing: 8px;
-  padding: 4px 9px;
+  spacing: 12px;
+  padding: 6px 13px;
 }
 
 /* The bundled icons carry their own depth, so they must be drawn in regular
@@ -162,8 +162,8 @@
 /* ── Title-strip buttons: bare 3D icons, drawn without a frame ─────────── */
 
 .uthy-icon-button {
-  min-width: 28px;
-  min-height: 28px;
+  min-width: 41px;
+  min-height: 41px;
   padding: 2px;
   /* The ring is reserved here and only coloured on focus, so focusing never
      resizes the control. St draws an outer box-shadow as a filled block
@@ -196,8 +196,8 @@
    src/ui/metalPlate.js, so the control itself only carries its size, the room
    its label needs inside the cap, and the focus ring. */
 .uthy-control-button {
-  min-height: 34px;
-  padding: 4px 12px 6px;
+  min-height: 49px;
+  padding: 6px 17px 9px;
   border: 2px solid transparent;
   border-radius: 0;
   color: #eef3f9;
@@ -219,12 +219,12 @@
 /* The interface control keeps one width, so the centred tray cannot re-flow
    under the pointer when the label changes. */
 .uthy-interface-button {
-  min-width: 68px;
+  min-width: 99px;
 }
 
 .uthy-control-label {
   color: #f2f5f8;
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.15px;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.80);
@@ -233,20 +233,20 @@
 /* ── Readings ───────────────────────────────────────────────────────────── */
 
 .uthy-widget-body {
-  spacing: 10px;
-  padding: 4px 2px 0;
+  spacing: 15px;
+  padding: 6px 3px 0;
 }
 
 .uthy-mini-content {
-  spacing: 7px;
-  padding: 3px 0;
+  spacing: 10px;
+  padding: 4px 0;
 }
 
 .uthy-mini-readings,
 .uthy-gauges-row,
 .uthy-statistics-row,
 .uthy-controls-row {
-  spacing: 12px;
+  spacing: 17px;
 }
 
 .uthy-mini-cell {
@@ -255,12 +255,12 @@
 }
 
 .uthy-mini-speed-row {
-  spacing: 6px;
+  spacing: 9px;
 }
 
 .uthy-mini-arrow,
 .uthy-gauge-arrow {
-  font-size: 17px;
+  font-size: 25px;
   font-weight: 700;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.90);
 }
@@ -285,9 +285,9 @@
   font-weight: 700;
   font-feature-settings: "tnum";
 }
-.uthy-type-mini-value { font-size: 16px; }
-.uthy-type-value { font-size: 23px; }
-.uthy-type-stat-value { font-size: 11px; }
+.uthy-type-mini-value { font-size: 23px; }
+.uthy-type-value { font-size: 33px; }
+.uthy-type-stat-value { font-size: 16px; }
 .uthy-engraved-ink.uthy-type-mini-value { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.26); }
 .uthy-engraved-ink.uthy-type-value { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.30); }
 .uthy-engraved-ink.uthy-type-stat-value { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22); }
@@ -297,12 +297,12 @@
 .uthy-type-stat-title {
   font-weight: 700;
 }
-.uthy-type-brand { font-size: 11px; letter-spacing: 1.15px; }
+.uthy-type-brand { font-size: 16px; letter-spacing: 1.7px; }
 .uthy-type-caption,
-.uthy-type-stat-title { font-size: 9px; letter-spacing: 1px; }
-.uthy-type-control { font-size: 10px; font-weight: 600; }
-.uthy-type-peak { font-size: 10px; }
-.uthy-type-status { font-size: 10px; }
+.uthy-type-stat-title { font-size: 13px; letter-spacing: 1.45px; }
+.uthy-type-control { font-size: 15px; font-weight: 600; }
+.uthy-type-peak { font-size: 15px; }
+.uthy-type-status { font-size: 15px; }
 .uthy-engraved-ink.uthy-type-brand { color: #ced9e6; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.34); }
 .uthy-engraved-ink.uthy-type-caption,
 .uthy-engraved-ink.uthy-type-stat-title { color: #c2ccd7; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.34); }
@@ -313,7 +313,7 @@
    the glass sheen, and the row inside it pads the text out, so the band grows
    with the font-size preference instead of clipping it. */
 .uthy-band-content {
-  padding: 1px 9px 2px;
+  padding: 1px 13px 3px;
 }
 .uthy-status-line,
 .uthy-expanded-status {
@@ -323,8 +323,8 @@
 /* ── Expanded layout ────────────────────────────────────────────────────── */
 
 .uthy-expanded-content {
-  spacing: 11px;
-  padding: 3px 2px 0;
+  spacing: 16px;
+  padding: 4px 3px 0;
 }
 
 /* The well itself (dual inset cue, square, recessed) is set from
@@ -333,13 +333,23 @@
   min-width: 0;
 }
 
+.uthy-gauges-row > .uthy-speed-gauge {
+  width: 0;
+  min-width: 0;
+}
+
+.uthy-gauge-content {
+  /* The 2×1 instrument faces share one visual baseline. */
+  min-height: 134px;
+}
+
 /* The panel is a slot machined into brushed aluminium, painted by
    src/ui/metalPlate.js, so the gauge itself only places the content inside the
    cavity. St.Widget with a BinLayout does not apply padding, so the inset
    lives on this row: it has to clear the frame and its two-pixel bevel. */
 .uthy-gauge-content {
-  spacing: 8px;
-  padding: 11px 13px 12px;
+  spacing: 12px;
+  padding: 16px 19px 17px;
   min-width: 0;
 }
 
@@ -366,20 +376,20 @@
   min-width: 0;
 }
 .uthy-graph-plot {
-  padding: 5px 6px 6px;
+  padding: 7px 9px 9px;
 }
 /* The mini layout gives the window 22 pixels, where the full padding would
    leave no plot at all. */
 .uthy-graph-plot-tight {
-  padding: 3px 4px 4px;
+  padding: 4px 6px 6px;
 }
 .uthy-history-graph {
   border-radius: 0;
 }
 
 .uthy-statistics-row {
-  spacing: 8px;
-  padding-top: 5px;
+  spacing: 12px;
+  padding-top: 7px;
 }
 
 /* Each statistic is its own small machined slot, painted by
@@ -388,8 +398,8 @@
   min-width: 0;
 }
 .uthy-stat-content {
-  spacing: 3px;
-  padding: 6px 8px 7px;
+  spacing: 4px;
+  padding: 9px 12px 10px;
 }
 
 /* ── The floating tray: the top layer of the stack ──────────────────────── */
@@ -397,8 +407,8 @@
 /* The slab and the cast shadow that lift the tray off the panel are set from
    glassMaterial.js; this only reserves the strip and centres the controls. */
 .uthy-floating-tray {
-  spacing: 9px;
-  padding: 5px 10px;
+  spacing: 13px;
+  padding: 7px 15px;
   border-radius: 0;
 }
 
