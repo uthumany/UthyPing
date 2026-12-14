@@ -13,10 +13,14 @@ import {createImpressionPlate} from './metalPlate.js';
 import {createWallpaperLayer} from './wallpaper.js';
 import {wallpaperPreset} from './wallpaperPresets.js';
 
+// The instrument face is intentionally larger than the original compact card.
+// Keep this geometry change local to the widget; sampling and formatting remain
+// completely independent of the presentation scale.
+const UI_SCALE = 1.45;
 const MODE_SIZES = {
-    mini: {width: 280, height: 136},
-    compact: {width: 340, height: 164},
-    expanded: {width: 500, height: 310},
+    mini: {width: Math.round(280 * UI_SCALE), height: Math.round(136 * UI_SCALE)},
+    compact: {width: Math.round(340 * UI_SCALE), height: Math.round(164 * UI_SCALE)},
+    expanded: {width: Math.round(500 * UI_SCALE), height: Math.round(310 * UI_SCALE)},
 };
 
 /** How far the control tray hangs below the slab's bottom edge. */
@@ -135,8 +139,8 @@ export class WidgetController {
             reactive: true,
             can_focus: true,
             accessible_name: 'Resize widget',
-            width: 18,
-            height: 18,
+            width: 26,
+            height: 26,
         });
         // BinLayout fills an expanding child and centres one that does not
         // expand, so an anchored layer is built the other way round: the layer

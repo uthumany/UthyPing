@@ -14,11 +14,50 @@ const COLOR_PATTERN = /^#[0-9A-Fa-f]{6}$/;
 // corners, one glowing orange accent, silver rims, and sliders whose trough is
 // a groove and whose thumb is a lit, bevelled handle.
 const PREFS_CSS = `
-window, .background { border-radius: 0; }
+window, .background {
+  background-color: #0e121a;
+  color: #f2f5f8;
+  border-radius: 0;
+}
+headerbar {
+  background-image: linear-gradient(to bottom, rgba(35, 43, 55, 0.98), rgba(12, 16, 23, 0.98));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+preferencesgroup > box {
+  background-color: rgba(24, 30, 40, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+}
+preferencesgroup > label {
+  color: #f2f5f8;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+preferencesgroup > description {
+  color: #a8b3c0;
+}
+row {
+  min-height: 58px;
+  padding: 5px 12px;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+row:last-child { border-bottom: none; }
+row:hover { background-color: rgba(255, 255, 255, 0.055); }
+row label { color: #eef2f7; }
+row subtitle { color: #a8b3c0; }
 preferencespage, preferencesgroup, .card, list, row, button, entry, spinbutton,
 dropdown, popover, popover > contents, headerbar, switch, slider, scale {
   border-radius: 0;
 }
+button, entry, spinbutton, dropdown {
+  background-image: linear-gradient(to bottom, rgba(58, 67, 80, 0.84), rgba(18, 23, 31, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f2f5f8;
+}
+button:hover, dropdown:hover { background-color: rgba(255, 138, 31, 0.14); }
 scale trough {
   background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.06));
   border: 1px solid rgba(0, 0, 0, 0.55);
@@ -41,7 +80,8 @@ scale slider {
   min-height: 18px;
 }
 button:focus, entry:focus, spinbutton:focus, row:focus {
-  outline-color: #ff8a1f;
+  outline: 2px solid #ff8a1f;
+  outline-offset: -2px;
 }
 `;
 
