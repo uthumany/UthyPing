@@ -207,7 +207,7 @@
   border-color: rgba(255, 138, 31, 0.85);
 }
 .uthy-tray-row {
-  spacing: 8px;
+  spacing: 12px;
 }
 
 /* Hover and press are painted into the cap itself - the control takes no hover
@@ -226,7 +226,8 @@
   color: #f2f5f8;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.15px;
+  letter-spacing: 0.3px;
+  font-variant-numeric: tabular-nums;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.80);
 }
 
@@ -283,7 +284,8 @@
 .uthy-type-value,
 .uthy-type-stat-value {
   font-weight: 700;
-  font-feature-settings: "tnum";
+  font-feature-settings: "tnum", "kern";
+  font-variant-numeric: tabular-nums;
 }
 .uthy-type-mini-value { font-size: 23px; }
 .uthy-type-value { font-size: 33px; }
@@ -339,22 +341,19 @@
 }
 
 .uthy-gauge-content {
-  /* The 2×1 instrument faces share one visual baseline. */
-  min-height: 134px;
-}
-
-/* The panel is a slot machined into brushed aluminium, painted by
+  /* The panel is a slot machined into brushed aluminium, painted by
    src/ui/metalPlate.js, so the gauge itself only places the content inside the
    cavity. St.Widget with a BinLayout does not apply padding, so the inset
    lives on this row: it has to clear the frame and its two-pixel bevel. */
-.uthy-gauge-content {
   spacing: 12px;
   padding: 16px 19px 17px;
   min-width: 0;
+  min-height: 134px;
 }
 
 .uthy-gauge-heading {
-  spacing: 8px;
+  spacing: 10px;
+  min-height: 29px;
 }
 
 /* The channel and the bar are painted by src/ui/meterBar.js: the channel needs
@@ -362,7 +361,8 @@
    brushed body, a specular strip and a lit leading edge, none of which St can
    express in one declaration. */
 .uthy-meter {
-  margin-top: 1px;
+  margin-top: 2px;
+  min-height: 18px;
 }
 
 
@@ -390,6 +390,7 @@
 .uthy-statistics-row {
   spacing: 12px;
   padding-top: 7px;
+  min-height: 58px;
 }
 
 /* Each statistic is its own small machined slot, painted by
@@ -400,6 +401,7 @@
 .uthy-stat-content {
   spacing: 4px;
   padding: 9px 12px 10px;
+  min-height: 40px;
 }
 
 /* ── The floating tray: the top layer of the stack ──────────────────────── */
